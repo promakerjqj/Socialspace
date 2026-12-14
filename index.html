@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialSpace</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 350px;
+    padding: 35px 25px;
+    margin: 20px auto;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: bold;
+    color: #262626;
+    margin-bottom: 35px;
+    letter-spacing: -1px;
+}
+
+input {
+    width: 100%;
+    padding: 14px 12px;
+    margin-bottom: 9px;
+    border: 1px solid #dbdbdb;
+    background: #fafafa;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container button {
+    width: 100%;
+    padding: 11px;
+    margin-top: 9px;
+    border: none;
+    border-radius: 8px;
+    background: #a65bd4;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #999;
+    font-size: 12px;
+    margin: 25px 0;
+}
+
+.line {
+    flex: 1;
+    height: 1px;
+    background: #ddd;
+}
+
+.footer {
+    font-size: 13px;
+    color: #777;
+    margin-top: 65px;
+}
+
+#login-message {
+    font-size: 13px;
+    color: #8a45b5;
+    margin-top: 15px;
+}
+
+/* GAME DESIGN */
+
+#tap-game {
+    text-align: center;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 350px;
+    background: #f4eaff;
+    border-radius: 20px;
+}
+
+#tap-game h2 {
+    color: #7132a1;
+}
+
+#tap-game button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    background: #8538c9;
+    color: white;
+    font-size: 18px;
+    margin: 8px;
+}
+
+#tap-game button:disabled {
+    opacity: 0.5;
+}
+
+#game-message {
+    color: #7132a1;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">SocialSpace</div>
+
+    <form id="loginForm">
+
+        <input type="text"
+        placeholder="Username"
+        required autocomplete="off">
+
+        <input type="password"
+        placeholder="Demo password"
+        required autocomplete="off">
+
+        <button type="submit">Continue</button>
+
+    </form>
+
+    <div class="divider">
+        <div class="line"></div>
+        OR
+        <div class="line"></div>
+    </div>
+
+    <div class="footer">
+        Share your moments. Discover your world. ✨
+    </div>
+
+    <div id="login-message"></div>
+
+</div>
+
+<section id="tap-game">
+
+    <h2>🎮 Tap Challenge</h2>
+
+    <p>Tap as many times as possible in 30 seconds!</p>
+
+    <h3>Time: <span id="time">30</span>s</h3>
+
+    <h3>Score: <span id="score">0</span></h3>
+
+    <button id="target" type="button" disabled>
+        TAP ME!
+    </button>
+
+    <br>
+
+    <button id="start" type="button">
+        Start Game
+    </button>
+
+    <p id="game-message">Ready to play?</p>
+
+</section>
+
+<script>
+
+// DEMO FORM
+
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("login-message")
+    .textContent = "Welcome to SocialSpace!";
+
+    this.reset();
+
+});
+
+// TAP CHALLENGE GAME
+
+let score = 0;
+let time = 30;
+let timer;
+let playing = false;
+
+const target = document.getElementById("target");
+const start = document.getElementById("start");
+
+start.addEventListener("click", function() {
+
+    if (playing) return;
+
+    score = 0;
+    time = 30;
+    playing = true;
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("time").textContent = time;
+    document.getElementById("game-message").textContent = "Go! Go! Go!";
+
+    target.disabled = false;
+
+    timer = setInterval(function() {
+
+        time--;
+
+        document.getElementById("time").textContent = time;
+
+        if (time <= 0) {
+
+            clearInterval(timer);
+            playing = false;
+            target.disabled = true;
+
+            document.getElementById("game-message")
+            .textContent = "Game over! Your score: " + score;
+
+        }
+
+    }, 1000);
+
+});
+
+target.addEventListener("click", function() {
+
+    if (!playing) return;
+
+    score++;
+
+    document.getElementById("score").textContent = score;
+
+});
+
+</script>
+
+</body>
+  </html>
